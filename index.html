@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>יום ירושלים – חומרים לבית ספר יסודי</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&family=Frank+Ruhl+Libre:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9972B;
+    --gold-light: #F0C85A;
+    --deep: #1A0E00;
+    --stone: #F5EDD8;
+    --blue: #2B5EA7;
+    --blue-light: #5B8FD4;
+    --terracotta: #B85C3A;
+    --green: #2D6A4F;
+    --cream: #FFF9EE;
+    --shadow: rgba(26,14,0,0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--cream);
+    color: var(--deep);
+    line-height: 1.7;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: linear-gradient(160deg, #1A0E00 0%, #2B1A00 40%, #4A2E00 100%);
+    padding: 60px 40px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9972B' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+  .hero-emoji { font-size: 64px; margin-bottom: 16px; display: block; }
+  .hero h1 {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 900;
+    color: var(--gold-light);
+    text-shadow: 0 2px 20px rgba(201,151,43,0.4);
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .hero .subtitle {
+    color: rgba(245,237,216,0.8);
+    font-size: 1.15rem;
+    font-weight: 300;
+    position: relative;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--deep);
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-top: 18px;
+    position: relative;
+  }
+
+  /* ─── NAV ─── */
+  .nav {
+    background: var(--deep);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px var(--shadow);
+  }
+  .nav a {
+    color: var(--gold-light);
+    text-decoration: none;
+    padding: 14px 18px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .nav a:hover { background: rgba(201,151,43,0.2); }
+
+  /* ─── LAYOUT ─── */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  
+  .section {
+    padding: 56px 0 40px;
+    border-bottom: 1px solid rgba(201,151,43,0.2);
+  }
+  .section:last-child { border-bottom: none; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .section-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(201,151,43,0.3);
+  }
+  .section-title {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--deep);
+  }
+  .section-sub {
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 4px;
+  }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 16px var(--shadow);
+    border-right: 5px solid var(--gold);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 6px 24px var(--shadow); }
+
+  .card.blue { border-right-color: var(--blue); }
+  .card.terracotta { border-right-color: var(--terracotta); }
+  .card.green { border-right-color: var(--green); }
+
+  .card-title {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tag {
+    font-size: 0.72rem;
+    font-family: 'Heebo', sans-serif;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--stone);
+    color: #555;
+  }
+  .tag.time { background: #EEF4FF; color: var(--blue); }
+  .tag.age { background: #FFF4E8; color: var(--terracotta); }
+  .tag.group { background: #EFF8F0; color: var(--green); }
+
+  /* ─── STEPS ─── */
+  .steps { list-style: none; margin: 16px 0; }
+  .steps li {
+    padding: 10px 0 10px 0;
+    border-bottom: 1px dashed rgba(201,151,43,0.3);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    font-size: 0.95rem;
+  }
+  .steps li:last-child { border-bottom: none; }
+  .step-num {
+    width: 28px; height: 28px;
+    background: var(--gold);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-num.blue { background: var(--blue); }
+  .step-num.terracotta { background: var(--terracotta); }
+  .step-num.green { background: var(--green); }
+
+  /* ─── GRID ─── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  /* ─── RIDDLE BOX ─── */
+  .riddle-box {
+    background: linear-gradient(135deg, var(--stone), #FFF9EE);
+    border: 2px solid var(--gold-light);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin: 16px 0;
+    position: relative;
+  }
+  .riddle-box::before {
+    content: '❓';
+    position: absolute;
+    top: -14px;
+    right: 20px;
+    background: var(--gold-light);
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+  }
+  .riddle-q {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--deep);
+    margin-bottom: 8px;
+  }
+  .riddle-a {
+    font-size: 0.88rem;
+    color: #555;
+    border-top: 1px dashed var(--gold-light);
+    padding-top: 8px;
+    margin-top: 8px;
+  }
+  .riddle-a strong { color: var(--terracotta); }
+
+  /* ─── MISSION BOX ─── */
+  .mission-box {
+    background: linear-gradient(135deg, #EEF4FF, #F0F8FF);
+    border: 2px solid var(--blue-light);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin: 16px 0;
+  }
+  .mission-box .mission-title {
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ─── ESCAPE ROOM CLUES ─── */
+  .clue-chain {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .clue {
+    background: white;
+    border: 2px solid var(--stone);
+    border-radius: 12px;
+    padding: 18px 22px;
+    position: relative;
+  }
+  .clue::after {
+    content: '↓';
+    display: block;
+    text-align: center;
+    font-size: 1.4rem;
+    color: var(--gold);
+    padding: 6px;
+  }
+  .clue:last-child::after { display: none; }
+  .clue-num {
+    display: inline-block;
+    background: var(--deep);
+    color: var(--gold-light);
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+  .clue-text { font-size: 0.95rem; }
+  .clue-answer {
+    font-size: 0.82rem;
+    color: var(--terracotta);
+    font-weight: 600;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed #ddd;
+  }
+
+  /* ─── GAME ─── */
+  .game-board {
+    background: linear-gradient(135deg, #1A0E00, #2B1A00);
+    border-radius: 20px;
+    padding: 32px;
+    color: var(--stone);
+    margin: 20px 0;
+  }
+  .game-board h3 {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 1.5rem;
+    color: var(--gold-light);
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .route-stop {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(201,151,43,0.2);
+  }
+  .route-stop:last-child { border-bottom: none; }
+  .stop-icon {
+    width: 44px; height: 44px;
+    background: rgba(201,151,43,0.2);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .stop-info { flex: 1; }
+  .stop-name { font-weight: 700; font-size: 0.95rem; color: var(--gold-light); }
+  .stop-desc { font-size: 0.82rem; color: rgba(245,237,216,0.7); margin-top: 2px; }
+  .stop-task {
+    background: rgba(201,151,43,0.15);
+    border: 1px solid rgba(201,151,43,0.3);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    color: var(--gold-light);
+    margin-top: 8px;
+  }
+
+  /* ─── TIMELINE ─── */
+  .timeline {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 0;
+    margin: 16px 0;
+  }
+  .tl-time {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--gold);
+    padding: 12px 16px 12px 0;
+    border-left: 3px solid var(--gold);
+    text-align: left;
+  }
+  .tl-event {
+    padding: 12px 0 12px 16px;
+    font-size: 0.9rem;
+    border-bottom: 1px dashed rgba(201,151,43,0.2);
+  }
+  .tl-event:last-child { border-bottom: none; }
+  .tl-time:last-of-type { border-left-color: transparent; }
+
+  /* ─── PASSPORT ─── */
+  .passport {
+    background: linear-gradient(135deg, #0A3D62, #1a6091);
+    color: white;
+    border-radius: 16px;
+    padding: 28px;
+    margin: 20px 0;
+    border: 4px solid #C9972B;
+  }
+  .passport-header {
+    text-align: center;
+    border-bottom: 2px solid rgba(201,151,43,0.5);
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+  }
+  .passport-header h3 {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 1.4rem;
+    color: var(--gold-light);
+    margin-bottom: 4px;
+  }
+  .passport-header p { font-size: 0.82rem; opacity: 0.8; }
+  .stamp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .stamp {
+    background: rgba(255,255,255,0.1);
+    border: 2px dashed rgba(201,151,43,0.5);
+    border-radius: 12px;
+    padding: 12px 8px;
+    text-align: center;
+    font-size: 0.78rem;
+  }
+  .stamp .stamp-emoji { font-size: 1.6rem; display: block; margin-bottom: 4px; }
+  .stamp .stamp-name { font-weight: 600; color: var(--gold-light); font-size: 0.75rem; }
+
+  /* ─── HIGHLIGHT ─── */
+  .highlight {
+    background: linear-gradient(135deg, #FFF8E7, #FFF3D0);
+    border-right: 4px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 0.93rem;
+  }
+  .highlight strong { color: var(--terracotta); }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    background: var(--deep);
+    color: var(--stone);
+    text-align: center;
+    padding: 32px;
+    font-size: 0.85rem;
+    opacity: 0.9;
+  }
+  .footer span { color: var(--gold); font-weight: 700; }
+
+  /* ─── PRINT ─── */
+  @media print {
+    .nav { display: none; }
+    .hero { background: white; color: black; }
+    .hero h1 { color: black; }
+    .card:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-emoji">🏛️</span>
+  <h1>יום ירושלים</h1>
+  <p class="subtitle">מערכי פעילות מלאים לבית ספר יסודי • שעתיים • כיתות א'–ו'</p>
+  <div class="badge">מגיד הרוח × מועצה אזורית מגידו</div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#timeline">לוח זמנים</a>
+  <a href="#lesson1">מערך 1 – ירושלים העיר</a>
+  <a href="#escape">חדרי בריחה</a>
+  <a href="#game">משחק הדרך</a>
+  <a href="#passport">דרכון ירושלמי</a>
+  <a href="#closing">סיכום</a>
+</nav>
+
+<div class="container">
+
+<!-- ═══════════════════════════════════════ -->
+<!-- לוח זמנים -->
+<!-- ═══════════════════════════════════════ -->
+<section class="section" id="timeline">
+  <div class="section-header">
+    <div class="section-icon">⏱️</div>
+    <div>
+      <div class="section-title">לוח זמנים ליום השיא</div>
+      <div class="section-sub">שעתיים מלאות • כיתות א'–ו'</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🗓️ מהלך היום המומלץ</div>
+    <div class="timeline">
+      <div class="tl-time">0:00</div>
+      <div class="tl-event"><strong>כינוס פתיחה</strong> – שיר, שאלת פתיחה לכולם: "מה אתם יודעים על ירושלים?"</div>
+      <div class="tl-time">0:15</div>
+      <div class="tl-event"><strong>מסור הדרכון</strong> – כל תלמיד מקבל את הדרכון הירושלמי האישי שלו</div>
+      <div class="tl-time">0:25</div>
+      <div class="tl-event"><strong>תחנת 1 – "בדרך לירושלים"</strong> – משחק הקבוצה (ראו פרק משחק)</div>
+      <div class="tl-time">0:55</div>
+      <div class="tl-event"><strong>תחנת 2 – "ברחובות ירושלים"</strong> – מיני ירושלים + דוכנים</div>
+      <div class="tl-time">1:20</div>
+      <div class="tl-event"><strong>תחנת 3 – "חדר הבריחה"</strong> – קבוצות קטנות, חידות ומשימות</div>
+      <div class="tl-time">1:50</div>
+      <div class="tl-event"><strong>סיכום וחותמת אחרונה</strong> – שיתוף, מה למדתי, שיר ירושלים</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- מערך 1 -->
+<!-- ═══════════════════════════════════════ -->
+<section class="section" id="lesson1">
+  <div class="section-header">
+    <div class="section-icon">📖</div>
+    <div>
+      <div class="section-title">מערך 1 – "ירושלים, הכירו אותנו!"</div>
+      <div class="section-sub">לכיתות א'–ד' • 30 דקות • מסגרת כיתתית</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎯 מטרות <span class="tag age">א'–ד'</span> <span class="tag time">30 דק'</span></div>
+    <ul class="steps">
+      <li><div class="step-num">✓</div>התלמידים יכירו את ירושלים כבירת ישראל ואת חשיבותה</li>
+      <li><div class="step-num">✓</div>התלמידים יבינו שירושלים היא מקום קדוש לאנשים רבים ושונים</li>
+      <li><div class="step-num">✓</div>התלמידים ירגישו שייכות וגאווה סביב יום ירושלים</li>
+    </ul>
+  </div>
+
+  <div class="card blue">
+    <div class="card-title">🕯️ פתיחה – "מה אנחנו יודעים?" <span class="tag time">10 דק'</span></div>
+    <ul class="steps">
+      <li><div class="step-num blue">1</div><div>המורה מציגה תמונות של ירושלים על הלוח (כותל, כיפת הסלע, שוק מחנה יהודה, הר הצופים). שואלת: <em>"מי מכיר? מי ביקר?"</em></div></li>
+      <li><div class="step-num blue">2</div><div>כל תלמיד אומר מילה אחת שקשורה לירושלים בעיניו — בונים יחד "עץ מילים" על הלוח.</div></li>
+      <li><div class="step-num blue">3</div><div>המורה מציגה: <em>"ירושלים היא בירתנו — העיר הכי חשובה למדינת ישראל. אבל היא גם הרבה יותר מזה..."</em></div></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🗺️ גוף – "סיור ירושלמי מהכיסא" <span class="tag time">15 דק'</span></div>
+    <p style="margin-bottom:14px; font-size:0.93rem;">המורה לוקחת את הכיתה ב"סיור וירטואלי" — תמונה אחרי תמונה, כל מקום עם שאלה אחת:</p>
+
+    <div class="riddle-box">
+      <div class="riddle-q">📍 הכותל המערבי — "לפני כמה שנים בנו את הכותל הזה?"</div>
+      <div class="riddle-a">✅ <strong>כ-2,000 שנה!</strong> זה חלק מחומת בית המקדש השני. יהודים מכל העולם באים לכאן להתפלל ולשים פתקים בסדקים.</div>
+    </div>
+
+    <div class="riddle-box">
+      <div class="riddle-q">📍 כיפת הסלע הזהובה — "למי השייכת הכיפה הזאת?"</div>
+      <div class="riddle-a">✅ <strong>זה מסגד מוסלמי!</strong> ירושלים קדושה גם לאסלאם, גם לנצרות. זה הופך אותה למיוחדת מאוד בעולם.</div>
+    </div>
+
+    <div class="riddle-box">
+      <div class="riddle-q">📍 שוק מחנה יהודה — "כמה שפות לדעתכם אפשר לשמוע בשוק הזה?"</div>
+      <div class="riddle-a">✅ <strong>עשרות שפות!</strong> עברית, ערבית, רוסית, אמהרית, אנגלית... ירושלים היא עיר של עמים ותרבויות.</div>
+    </div>
+
+    <div class="riddle-box">
+      <div class="riddle-q">📍 הר הצופים — "למה קוראים לו 'הצופים'?"</div>
+      <div class="riddle-a">✅ <strong>כי מכאן צופים על כל ירושלים!</strong> זוהי נקודת התצפית הטובה ביותר על העיר.</div>
+    </div>
+  </div>
+
+  <div class="card green">
+    <div class="card-title">✨ סיכום – "המילה שלי לירושלים" <span class="tag time">5 דק'</span></div>
+    <p style="font-size:0.93rem;">כל תלמיד כותב (או מצייר לכיתות א'–ב') <strong>מילה אחת</strong> שמתארת את ירושלים בעיניו על הדרכון שלו (ראו פרק הדרכון). מדביקים את כל המילים על קיר הכיתה.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- חדרי בריחה -->
+<!-- ═══════════════════════════════════════ -->
+<section class="section" id="escape">
+  <div class="section-header">
+    <div class="section-icon">🔐</div>
+    <div>
+      <div class="section-title">חדרי בריחה ירושלמיים</div>
+      <div class="section-sub">שלושה חדרי בריחה לשלוש שכבות גיל • 30 דק' כל אחד</div>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <strong>איך זה עובד?</strong> כל שכבה בונה חדר בריחה אחד בכיתה שלה (לפי ההנחיות כאן). ביום השיא — הכיתות עוברות בין החדרים. כל קבוצה של 5–6 תלמידים נכנסת ויש לה 15 דקות לפתור את כל החידות ולמצוא את "מפתח ירושלים".
+  </div>
+
+  <!-- חדר 1 -->
+  <div class="card">
+    <div class="card-title">🏛️ חדר בריחה 1 – "שערי ירושלים" <span class="tag age">א'–ב'</span> <span class="tag group">5-6 ילדים</span></div>
+    <p style="font-size:0.9rem; margin-bottom:16px; color:#555;"><strong>קונספט:</strong> ירושלים העתיקה מוקפת חומה עם 8 שערים. כדי לברוח, צריך לעבור דרך השערים בסדר הנכון.</p>
+
+    <p style="font-weight:700; margin-bottom:12px;">🔑 הכנת החדר (למורה):</p>
+    <ul class="steps">
+      <li><div class="step-num">1</div><div>מדפיסים 4 כרטיסי שערים (שער יפו, שער האריות, שער הפרחים, שער שכם) ותולים בפינות הכיתה</div></li>
+      <li><div class="step-num">2</div><div>ליד כל שער — מעטפה עם חידה ורמז לשער הבא</div></li>
+      <li><div class="step-num">3</div><div>בסוף: קופסה נעולה עם "מפתח ירושלים" (מפתח עם סרט זהב) — הקוד הוא 1967</div></li>
+    </ul>
+
+    <p style="font-weight:700; margin: 16px 0 12px;">🧩 שרשרת החידות:</p>
+    <div class="clue-chain">
+      <div class="clue">
+        <div class="clue-num">🚪 שער יפו</div>
+        <div class="clue-text">הצרה לבד כרטיס: <em>"אני השער שמכניס הכי הרבה תיירים לעיר העתיקה. הכניסה שלי פונה לכיוון העיר יפו. מה שמי?"</em><br><br>המשימה: <strong>ציירו 3 אנשים שמגיעים לירושלים ממדינות שונות</strong></div>
+        <div class="clue-answer">✅ תשובה: שער יפו → הרמז לשלב הבא כתוב מאחורי התמונה של השער</div>
+      </div>
+      <div class="clue">
+        <div class="clue-num">🦁 שער האריות</div>
+        <div class="clue-text">הרמז: <em>"שני אריות שמורים עלי. אני פונה לכיוון הר הזיתים."</em><br><br>המשימה: <strong>פתרו את הצופן: כל אות = המספר שלה בא"ב. מה כותבים המספרים 10-18-15-11-5-12-9-13?</strong></div>
+        <div class="clue-answer">✅ תשובה: ירושלים (י=10, ר=18, ו=15, ש=21, ל=12, י=10, מ=13) → הרמז בשקית ליד שריג</div>
+      </div>
+      <div class="clue">
+        <div class="clue-num">🌸 שער הפרחים</div>
+        <div class="clue-text">פאזל! <em>חתכו את תמונת ירושלים ל-9 חלקים, הרכיבו אותה מחדש. המספר הכתוב על החלק האמצעי הוא הרמז הבא.</em></div>
+        <div class="clue-answer">✅ המספר הנסתר: 19 → מוביל לשנת 1948 בשלב הסיום</div>
+      </div>
+      <div class="clue">
+        <div class="clue-num">📖 שלב סיום</div>
+        <div class="clue-text"><em>"שני מספרים מחכים לכם. 1948 – שנת הקמת המדינה. 1967 – שנת שחרור ירושלים. החבר את השנה שבה ירושלים אוחדה — זה הקוד לקופסה!"</em></div>
+        <div class="clue-answer">✅ קוד: <strong>1967</strong> → פותחים קופסה ומוצאים מפתח זהב + כרטיס "עשיתם את זה! ירושלים פתוחה בפניכם!"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- חדר 2 -->
+  <div class="card blue">
+    <div class="card-title">🕌 חדר בריחה 2 – "סודות ירושלים העתיקה" <span class="tag age">ג'–ד'</span> <span class="tag group">5-6 ילדים</span></div>
+    <p style="font-size:0.9rem; margin-bottom:16px; color:#555;"><strong>קונספט:</strong> ארכיאולוג גילה מגילה עתיקה בירושלים — אבל היא מוצפנת! רק מי שיפענח את כל הרמזים יקרא את הסוד.</p>
+
+    <p style="font-weight:700; margin-bottom:12px;">🧩 רצף המשימות:</p>
+
+    <div class="mission-box">
+      <div class="mission-title">📜 משימה 1 – "מפת ירושלים"</div>
+      <p style="font-size:0.9rem;">מציגים מפה של העיר העתיקה עם 4 רבעים: יהודי, מוסלמי, נוצרי, ארמני.<br><strong>שאלה:</strong> "כמה רבעים יש בעיר העתיקה? צבעו כל רובע בצבע אחר."<br><strong>הרמז הנסתר:</strong> האות הראשונה של כל רובע בסדר → <em>י.מ.נ.א</em> = מחרוזת שמשמעותה "ירושלים מקבלת נוסעים אמיצים"</div>
+    </div>
+
+    <div class="mission-box">
+      <div class="mission-title">⭐ משימה 2 – "שלוש הדתות"</div>
+      <p style="font-size:0.9rem;">שלושה כרטיסים עם סמלים: מגן דוד, סהר וכוכב, צלב.<br><strong>פאזל:</strong> התאימו כל סמל לדת שלו ולמקום הקדוש בירושלים.<br><em>יהדות = כותל, אסלאם = כיפת הסלע, נצרות = כנסיית הקבר</em><br><strong>הרמז:</strong> קחו את אות ראשונה מכל מקום: כ.כ.כ = 3 פעמים כ"ף = הספרה 20 בא"ב = קוד לשלב הבא</div>
+    </div>
+
+    <div class="mission-box">
+      <div class="mission-title">🔢 משימה 3 – "הצופן הסודי"</div>
+      <p style="font-size:0.9rem;">גיליון עם 10 שאלות נכון/לא נכון על ירושלים. ליד כל תשובה נכונה יש מספר סמוי.<br>מחברים את כל המספרים מהתשובות הנכונות → מקבלים מספר בן 4 ספרות → קוד הקופסה.</p>
+      <p style="font-size:0.85rem; margin-top:8px; color:#555;"><em>דוגמת שאלות: "ירושלים היא בירת ישראל?" (נכון-2), "הכותל נבנה לפני 500 שנה?" (לא נכון), "שוק מחנה יהודה הוא בירושלים?" (נכון-0), וכו'</em></p>
+    </div>
+
+    <div class="riddle-box">
+      <div class="riddle-q">🏁 שלב סיום: "מי כתב את המגילה?"</div>
+      <div class="riddle-a">בקופסה: מגילה עם ציטוט עברי: <strong>"אם אשכחך ירושלים, תשכח ימיני"</strong> — ומשימה: "מה לדעתכם זה אומר?"</div>
+    </div>
+  </div>
+
+  <!-- חדר 3 -->
+  <div class="card terracotta">
+    <div class="card-title">🌟 חדר בריחה 3 – "ירושלים של עכשיו" <span class="tag age">ה'–ו'</span> <span class="tag group">5-6 ילדים</span></div>
+    <p style="font-size:0.9rem; margin-bottom:16px; color:#555;"><strong>קונספט:</strong> עיתונאי נכנס לירושלים לכתוב כתבה — אבל הוא איבד את כל הנתונים! עזרו לו לשחזר את הסיפור.</p>
+
+    <div class="mission-box">
+      <div class="mission-title">📰 משימה 1 – "כמה שנים לירושלים?"</div>
+      <p style="font-size:0.9rem;">גיליון ציר זמן ריק עם 6 תאריכים מרכזיים. משימה: התאימו כל אירוע לתאריך הנכון.</p>
+      <div style="margin-top:10px; font-size:0.85rem; background:white; border-radius:8px; padding:12px;">
+        <strong>אירועים:</strong><br>
+        • דוד המלך הופך ירושלים לבירה → <em>כ-1000 לפנה"ס</em><br>
+        • חורבן בית המקדש הראשון → <em>586 לפנה"ס</em><br>
+        • בית המקדש השני נבנה → <em>516 לפנה"ס</em><br>
+        • חורבן בית המקדש השני → <em>70 לספירה</em><br>
+        • הקמת מדינת ישראל → <em>1948</em><br>
+        • שחרור ירושלים → <em>1967</em>
+      </div>
+    </div>
+
+    <div class="mission-box">
+      <div class="mission-title">🎭 משימה 2 – "ראיון עם ירושלים"</div>
+      <p style="font-size:0.9rem;">קבוצה אחת מגלמת "ירושלים" וקבוצה אחרת היא "עיתונאים". 3 שאלות מוכנות, אבל התשובות מוצפנות — צריך לפענח אנגרמה (ערבוב אותיות) כדי לגלות את התשובה הנכונה.</p>
+      <div style="margin-top:10px; font-size:0.85rem; background:white; border-radius:8px; padding:12px;">
+        <strong>דוגמה:</strong> שאלה: "מדוע אתה כל כך חשוב?" | תשובה מוצפנת: <em>"ריסמ ורפני" → "מרכז רוחני"</em>
+      </div>
+    </div>
+
+    <div class="mission-box">
+      <div class="mission-title">🤔 משימה 3 – "השאלה הקשה"</div>
+      <p style="font-size:0.9rem;">כרטיס עם שאלת מחשבה: <em>"ירושלים קדושה ליהודים, מוסלמים ונוצרים. כשיש מחלוקת — איך מחליטים? כתבו תגובה אחת שאתם מסכימים איתה בקבוצה."</em><br>התגובה נפתחת את הקופסה הסופית שמכילה "מפתח הפלורליזם" — מפתח שמחובר אליו שלושה צבעים.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- משחק הדרך לירושלים -->
+<!-- ═══════════════════════════════════════ -->
+<section class="section" id="game">
+  <div class="section-header">
+    <div class="section-icon">🎲</div>
+    <div>
+      <div class="section-title">משחק "בדרך לירושלים"</div>
+      <div class="section-sub">משחק קבוצתי • 30 דקות • לכל הגילאים</div>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <strong>הקונספט:</strong> מגידו הייתה על הדרך שעלתה לירושלים! נוסעים היו עוברים דרך מגידו בדרכם לבירה. המשחק מדמה את המסע ההיסטורי הזה — מהמועצה שלנו עד ירושלים — עם עצירות, חידות ואתגרים בדרך.
+  </div>
+
+  <div class="game-board">
+    <h3>🗺️ מפת המסע – מגידו ← ← ← ירושלים</h3>
+
+    <div class="route-stop">
+      <div class="stop-icon">🏠</div>
+      <div class="stop-info">
+        <div class="stop-name">עצירה 1 – מגידו (נקודת הזינוק)</div>
+        <div class="stop-desc">כאן אנחנו מתחילים! מגידו על דרך המלך — עיר מסחר עתיקה</div>
+        <div class="stop-task">🎯 משימה: "כתבו 2 דברים שאתם לוקחים איתכם לירושלים" (פיזיים או רגשיים)</div>
+      </div>
+    </div>
+
+    <div class="route-stop">
+      <div class="stop-icon">🌿</div>
+      <div class="stop-info">
+        <div class="stop-name">עצירה 2 – עמק יזרעאל</div>
+        <div class="stop-desc">עמק פורה ויפה — לב הארץ</div>
+        <div class="stop-task">🎯 חידה: "אני עמק שבו גדלו חיטה ושעורה מאז ומתמיד, ממזרח לכרמל. מי אני?" | תשובה: עמק יזרעאל ✅</div>
+      </div>
+    </div>
+
+    <div class="route-stop">
+      <div class="stop-icon">⛰️</div>
+      <div class="stop-info">
+        <div class="stop-name">עצירה 3 – הרי שומרון</div>
+        <div class="stop-desc">הדרך עולה — הרים, כפרים, שמי כחולים</div>
+        <div class="stop-task">🎯 אתגר קבוצתי: "נסו לעלות על כיסא יחד — 5 ילדים, כיסא אחד. מי עולה ראשון?" (משחק שיתוף פעולה)</div>
+      </div>
+    </div>
+
+    <div class="route-stop">
+      <div class="stop-icon">🌳</div>
+      <div class="stop-info">
+        <div class="stop-name">עצירה 4 – שפלת יהודה</div>
+        <div class="stop-desc">פרדסים, שדות, ריח אדמה — כמעט הגענו!</div>
+        <div class="stop-task">🎯 שאלה לדיון: "אם אתם הולכים לפגוש מישהו חשוב מאוד — מה אתם מרגישים 5 דקות לפני?" | קישור: כך הרגישו עולי הרגל לפני ירושלים</div>
+      </div>
+    </div>
+
+    <div class="route-stop">
+      <div class="stop-icon">✨</div>
+      <div class="stop-info">
+        <div class="stop-name">עצירה 5 – הר הצופים (הגענו!)</div>
+        <div class="stop-desc">רואים את ירושלים לראשונה — רגע של דממה</div>
+        <div class="stop-task">🎯 רגע השיא: "עצמו עיניים 30 שניות. דמיינו שאתם עולי רגל. מה אתם רואים? מה אתם מרגישים? שתפו."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📋 כללי המשחק המלאים</div>
+    <div class="grid-2">
+      <div>
+        <p style="font-weight:700; margin-bottom:10px;">👥 הכנה:</p>
+        <ul class="steps">
+          <li><div class="step-num">1</div>מחלקים לקבוצות של 5–6 תלמידים</li>
+          <li><div class="step-num">2</div>כל קבוצה מקבלת "כרטיס נוסע" ו"מטבעות ירושלמיות" (10 מטבעות)</li>
+          <li><div class="step-num">3</div>תחנות המשחק פרוסות בחדר (או בחצר)</li>
+        </ul>
+      </div>
+      <div>
+        <p style="font-weight:700; margin-bottom:10px;">🎮 איך משחקים:</p>
+        <ul class="steps">
+          <li><div class="step-num">1</div>כל קבוצה מתקדמת בין התחנות לפי הסדר</li>
+          <li><div class="step-num">2</div>בכל תחנה: חידה נכונה = מטבע; אתגר = 2 מטבעות</li>
+          <li><div class="step-num">3</div>הקבוצה שמגיעה ראשונה לירושלים עם הכי הרבה מטבעות — מנצחת!</li>
+        </ul>
+      </div>
+    </div>
+
+    <p style="font-weight:700; margin: 20px 0 12px;">🃏 קלפי הדרך (להדפסה):</p>
+    <div class="grid-2">
+      <div class="riddle-box">
+        <div class="riddle-q">🟨 קלף ידע: "מה שמה של החומה שמקיפה את ירושלים העתיקה?"</div>
+        <div class="riddle-a">✅ <strong>חומת ירושלים (או: חומת סולימאן)</strong> — נבנתה ע"י סולימאן המפואר לפני ~500 שנה</div>
+      </div>
+      <div class="riddle-box">
+        <div class="riddle-q">🟦 קלף אתגר: "5 דקות: בנו מגדל מגבוה מנייר — ייצג את מגדל דוד!"</div>
+        <div class="riddle-a">✅ הגבוהה ביותר זוכה ב-3 מטבעות</div>
+      </div>
+      <div class="riddle-box">
+        <div class="riddle-q">🟩 קלף שיתוף: "ספרו על מישהו במשפחה שביקר בירושלים — מה הוא סיפר?"</div>
+        <div class="riddle-a">✅ כל מי שמשתף מקבל מטבע</div>
+      </div>
+      <div class="riddle-box">
+        <div class="riddle-q">🟥 קלף שאלה קשה: "אם הייתם צריכים לבחור דבר אחד שמסמל ירושלים — מה זה?"</div>
+        <div class="riddle-a">✅ כל תשובה שמוסברת מקבלת מטבע</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- הדרכון הירושלמי -->
+<!-- ═══════════════════════════════════════ -->
+<section class="section" id="passport">
+  <div class="section-header">
+    <div class="section-icon">📔</div>
+    <div>
+      <div class="section-title">הדרכון הירושלמי</div>
+      <div class="section-sub">כלי מסגרת ליום כולו — כל תלמיד מקבל דרכון אישי</div>
+    </div>
+  </div>
+
+  <div class="passport">
+    <div class="passport-header">
+      <div style="font-size:2rem; margin-bottom:8px;">🏛️</div>
+      <h3>דרכון ירושלמי</h3>
+      <p>מגיד הרוח • מועצה אזורית מגידו • יום ירושלים תשפ"ה</p>
+    </div>
+
+    <p style="font-size:0.85rem; margin-bottom:16px; opacity:0.8;">הדרכון מלווה את כל תלמיד לאורך היום. בכל תחנה — חותמת! בסוף היום — דרכון מלא = אחד שעשה את כל המסע.</p>
+
+    <div class="stamp-grid">
+      <div class="stamp">
+        <span class="stamp-emoji">📖</span>
+        <div class="stamp-name">מערך ירושלים העיר</div>
+        <div style="font-size:0.65rem; opacity:0.7; margin-top:4px;">חותמת 1</div>
+      </div>
+      <div class="stamp">
+        <span class="stamp-emoji">🎲</span>
+        <div class="stamp-name">משחק הדרך</div>
+        <div style="font-size:0.65rem; opacity:0.7; margin-top:4px;">חותמת 2</div>
+      </div>
+      <div class="stamp">
+        <span class="stamp-emoji">🔐</span>
+        <div class="stamp-name">חדר הבריחה</div>
+        <div style="font-size:0.65rem; opacity:0.7; margin-top:4px;">חותמת 3</div>
+      </div>
+      <div class="stamp">
+        <span class="stamp-emoji">🛒</span>
+        <div class="stamp-name">שוק ירושלמי</div>
+        <div style="font-size:0.65rem; opacity:0.7; margin-top:4px;">חותמת 4</div>
+      </div>
+      <div class="stamp">
+        <span class="stamp-emoji">✍️</span>
+        <div class="stamp-name">המילה שלי</div>
+        <div style="font-size:0.65rem; opacity:0.7; margin-top:4px;">חותמת 5</div>
+      </div>
+      <div class="stamp">
+        <span class="stamp-emoji">⭐</span>
+        <div class="stamp-name">מסע הושלם!</div>
+        <div style="font-size:0.65rem; opacity:0.7; margin-top:4px;">חותמת גמר</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✍️ עמודי הדרכון הפנימיים</div>
+    <div class="grid-2">
+      <div>
+        <p style="font-weight:700; margin-bottom:8px;">עמוד 1 – "הגעתי!"</p>
+        <div style="background:var(--stone); border-radius:8px; padding:12px; font-size:0.85rem;">
+          <p>שמי: ___________</p>
+          <p>כיתתי: ___________</p>
+          <p>המילה שלי לירושלים: ___________</p>
+          <p>משהו שלא ידעתי לפני: ___________</p>
+        </div>
+      </div>
+      <div>
+        <p style="font-weight:700; margin-bottom:8px;">עמוד 2 – "ציור ירושלים שלי"</p>
+        <div style="background:var(--stone); border-radius:8px; padding:12px; font-size:0.85rem; min-height:100px;">
+          <p style="color:#888; text-align:center; padding-top:20px;">[ מקום לציור חופשי ]</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- סיכום -->
+<!-- ═══════════════════════════════════════ -->
+<section class="section" id="closing">
+  <div class="section-header">
+    <div class="section-icon">🌟</div>
+    <div>
+      <div class="section-title">סיכום – "קיר הערכים המועצתי"</div>
+      <div class="section-sub">10 דקות • כל הגילאים ביחד</div>
+    </div>
+  </div>
+
+  <div class="card green">
+    <div class="card-title">🧱 בניית קיר הערכים</div>
+    <ul class="steps">
+      <li><div class="step-num green">1</div><div>כל תלמיד כותב על "לבנה" (נייר צבעוני בצורת מלבן) מילה אחת שמייצגת מה ירושלים אומרת לו</div></li>
+      <li><div class="step-num green">2</div><div>בונים יחד "קיר" מכל הלבנות — מדביקים על לוח גדול</div></li>
+      <li><div class="step-num green">3</div><div>עוצרים לרגע דממה — ומסתכלים על הקיר שנבנה</div></li>
+      <li><div class="step-num green">4</div><div>מנחה אומר/ת: <em>"כמו הכותל — כל אחד מכם הוא לבנה. יחד אנחנו הכותל שלנו."</em></div></li>
+      <li><div class="step-num green">5</div><div>שירת "ירושלים של זהב" — או שיר ירושלמי שהכיתות בחרו מראש</div></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📸 מה לתעד ליום כתיבת המודל</div>
+    <div class="grid-2">
+      <ul class="steps">
+        <li><div class="step-num">📷</div>תמונות מכל תחנה ומשחק</li>
+        <li><div class="step-num">📝</div>ציטוטים של תלמידים ("מה למדתי")</li>
+        <li><div class="step-num">🎥</div>סרטון קצר מהחדר בריחה</li>
+      </ul>
+      <ul class="steps">
+        <li><div class="step-num">📊</div>מספר משתתפים בכל תחנה</li>
+        <li><div class="step-num">🧱</div>תמונת קיר הערכים הסופי</li>
+        <li><div class="step-num">📔</div>דרכונים מלאים לאתר</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight" style="margin-top:24px;">
+    <strong>💡 טיפ לשנה הבאה:</strong> כל מה שנוצר השנה — הדרכונים, קיר הערכים, הסרטונים — יעלה לאתר המועצתי ויהפוך לנקודת הפתיחה של יום ירושלים הבא. כך בונים מסורת.
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<div class="footer">
+  פותח עבור <span>מגיד הרוח</span> × <span>מועצה אזורית מגידו</span><br>
+  יום ירושלים תשפ"ה • חומרים ניתנים לשיכפול ושימוש חינוכי
+</div>
+
+</body>
+</html>
